@@ -1,0 +1,6 @@
+admin/node_modules/
+admin/.wrangler/
+.env
+.env.*
+.DS_Store
+Thumbs.db
