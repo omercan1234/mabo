@@ -1,38 +1,12 @@
-# MABO — GitHub Pages
+# MABO — GitHub Pages (direct upload)
 
-## ÖNEMLİ: Dosyaları doğru yere yükleme
-Bu ZIP'i açın. ZIP'in içindeki `index.html`, `admin.html`, `admin-pat.js`, `songs.json`, `.nojekyll` ve `images` klasörünü GitHub deposunun **ana dizinine (root)** yükleyin. `MABO-GitHub-Token-Admin` adında bir klasör oluşturup onun içine yüklemeyin.
+Upload the CONTENTS of this folder to the repository root (not the enclosing folder).
+Required files: index.html, admin.html, admin-pat.js, songs.json, images/, .nojekyll.
 
-Depo kökünde şu yapı görünmeli:
+GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root).
 
-```
-index.html
-admin.html
-admin-pat.js
-songs.json
-.nojekyll
-images/
-```
+Admin: open /admin.html. Use a Fine-grained PAT limited to this repository with Repository permissions → Contents: Read and write. Keep the token private; it is stored in sessionStorage for the current browser tab/session.
 
-## GitHub Pages'i etkinleştirme
-1. Depoda **Settings → Pages** bölümünü açın.
-2. **Build and deployment → Deploy from a branch** seçin.
-3. Branch: `main`, Folder: `/(root)` seçip **Save** deyin.
-4. Actions sekmesinde Pages dağıtımının tamamlanmasını bekleyin.
-5. Site adresini depodaki **Settings → Pages** bölümünde gösterilen URL'den açın.
+Song cards now open an in-site detail panel. YouTube thumbnails are derived automatically from YouTube URLs. YouTube and Spotify embeds appear in the detail panel when valid links are supplied. Spotify album artwork is not guaranteed to be fetchable as a plain image; Spotify's embedded player provides the official artwork/player.
 
-`https://KULLANICI.github.io/` yalnızca deponun adı `KULLANICI.github.io` ise kullanılır. Diğer depolar genellikle `https://KULLANICI.github.io/DEPO-ADI/` adresinde yayınlanır.
-
-## Admin
-Ana sayfadaki **ADMIN ↗** bağlantısı `admin.html` dosyasını açar. Admin ekranında GitHub kullanıcı adını, gerçek depo adını ve Fine-grained Personal Access Token'ı girin.
-
-Token ayarı: Resource owner = kendi hesabınız; Repository access = yalnızca MABO deposu; Repository permissions → Contents = Read and write. Token'ı hiçbir dosyaya veya sohbete yapıştırmayın.
-
-Admin, GitHub API üzerinden kökteki `songs.json` dosyasını günceller. YouTube küçük resmi video bağlantısından türetilir. Spotify/Apple Music bağlantıları saklanır; bu bağlantılardan kapak görseli çekilmesi garanti değildir.
-
-## 404 çözümü
-- Ana sayfa 404 ise Pages ayarının `main` + `/(root)` olduğundan emin olun ve dağıtımın tamamlanmasını bekleyin.
-- Admin 404 ise `admin.html` dosyasının depo kökünde olduğuna bakın; adresin sonuna `/admin.html` ekleyerek deneyin.
-- Proje deposunda URL'ye depo adı eklenir: `https://KULLANICI.github.io/DEPO-ADI/admin.html`.
-
-Bu proje harici sunucu veya Cloudflare Worker kullanmaz. GitHub Pages statiktir; token tarayıcıdan doğrudan GitHub API'ye gider. Yalnızca bu depoya yetkili Fine-grained token kullanın, ortak cihazlarda oturumu açık bırakmayın.
+The admin editor writes the root songs.json via GitHub API. This is a static-site setup; no Cloudflare Worker is used.

@@ -93,6 +93,26 @@ header nav a:hover{color:var(--accent)}
 @media(max-width:900px){.archive-head{align-items:flex-start;flex-direction:column}.archive-tools{width:100%}.archive-tools input{flex:1;width:100%}.admin-link{margin-left:auto}}
 @media(max-width:520px){.page{gap:22px;padding-top:20px}.logo{font-size:1.9rem}.rule{flex-basis:28px}.tools{gap:9px}.row{gap:32px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:nth-child(3){display:none}.archive{padding-top:36px}.agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.agrid .card{padding:8px}.cover span{font-size:1.45rem}.archive-tools{flex-wrap:wrap}.archive-tools select{flex:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.video{transition:none}}
+
+/* Release detail overlay */
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card{cursor:pointer}
+.release-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,18,21,.78);backdrop-filter:blur(8px)}
+.release-modal.open{display:flex}.release-dialog{position:relative;width:min(900px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:clamp(22px,4vw,42px);box-shadow:0 25px 90px #0005}
+.release-close{position:sticky;float:right;top:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;width:40px;height:40px;cursor:pointer;z-index:2}
+.release-top{display:grid;grid-template-columns:minmax(180px,.85fr) 1.15fr;gap:30px;align-items:start;clear:both}
+.release-art{width:100%;aspect-ratio:1;background:linear-gradient(145deg,#163e45,#e2aebb);object-fit:cover;border:1px solid var(--line)}
+.release-kicker{font-size:.72rem;letter-spacing:.18em;color:var(--soft);margin:6px 0 14px}
+.release-title{font:clamp(2rem,5vw,3.5rem)/1.15 var(--serif);overflow-wrap:anywhere}
+.release-description{margin-top:16px;line-height:1.9;color:var(--soft);white-space:pre-wrap}
+.release-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.release-player h3{font:1rem var(--serif);margin-bottom:10px}
+.release-player iframe{width:100%;border:0;border-radius:8px;background:transparent}
+.release-player .youtube-frame{aspect-ratio:16/9}.release-player .spotify-frame{height:152px}
+.release-outlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.release-outlinks a{border:1px solid var(--line);padding:10px 16px;font-size:.75rem;letter-spacing:.1em}
+.release-outlinks a:hover{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:650px){.release-top{grid-template-columns:1fr}.release-art{max-width:320px}.release-modal{padding:10px}.release-dialog{max-height:94vh}}
 </style></head><body>
 <div class="bg" role="img" aria-label="Neko-mimi Miku illustration"></div><div class="wash"></div>
 <div class="page">
@@ -116,6 +136,7 @@ header nav a:hover{color:var(--accent)}
 <footer>MABO — INDEPENDENT VOCALOID PROJECT<i></i>SCROLL ↓</footer>
 </div>
 <section class="archive" id="archive"><div class="archive-head"><h2>MUSIC ARCHIVE</h2><div class="archive-tools"><input id="song-search" type="search" placeholder="Search releases…" aria-label="Search releases"><select id="type-filter" aria-label="Filter by release type"><option value="">All releases</option><option>Single</option><option>Album</option><option>EP</option></select><span class="site-status" id="release-count" aria-live="polite"></span></div></div><div class="agrid" id="archive-grid"><p class="empty-state">Loading releases…</p></div></section>
+<div class="release-modal" id="release-modal" aria-hidden="true"><section class="release-dialog" role="dialog" aria-modal="true" aria-labelledby="release-title"><button class="release-close" id="release-close" aria-label="Close">×</button><div id="release-detail-content"></div></section></div>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -127,16 +148,42 @@ header nav a:hover{color:var(--accent)}
   let lang='jp', songs=[];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = value => { try { const u=new URL(value); return u.protocol==='https:' ? u.href : '#'; } catch { return '#'; } };
-  const coverMarkup = (song,index) => song.cover && /^images\/album-covers\/[a-z0-9.-]+$/i.test(song.cover)
-    ? `<img loading="lazy" src="${esc(song.cover)}" alt="${esc(song.title)} cover">`
-    : '';
+  const youtubeId = value => {
+    try { const u=new URL(value); if(u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+      if(u.hostname.includes('youtube.com')) return u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1] || '';
+    } catch{} return '';
+  };
+  const imageFor = song => song.cover || (youtubeId(song.youtube) ? `https://img.youtube.com/vi/${youtubeId(song.youtube)}/hqdefault.jpg` : '');
   function card(song,index,full=false){
-    const destination=safeUrl(song.spotify||song.youtube||song.apple);
     const date=esc(String(song.date||'').replaceAll('-','.'));
     const label=esc(song.titleJp||song.title||'Untitled');
     const extra=full ? `<small>${date} · ${esc(song.vocaloid||'Vocaloid')} · ${esc(song.type||'Single')}</small>${song.description?`<p>${esc(song.description)}</p>`:''}` : `<small>${date}</small>`;
-    return `<a class="card" href="${destination}" ${destination==='#'?'aria-disabled="true"':'target="_blank" rel="noopener noreferrer"'}><div class="cover c${index%3+1}">${coverMarkup(song,index)}<span>${String(index+1).padStart(2,'0')}</span></div><b>${label}</b>${extra}</a>`;
+    const image=imageFor(song);
+    return `<a class="card" href="#release-detail" data-song-index="${songs.indexOf(song)}" aria-label="${label} — details"><div class="cover c${index%3+1}">${image?`<img loading="lazy" src="${esc(image)}" alt="${label} cover" onerror="this.style.display='none'">`:''}<span>${String(index+1).padStart(2,'0')}</span></div><b>${label}</b>${extra}</a>`;
   }
+  function openDetail(song){
+    if(!song)return;
+    const yt=youtubeId(song.youtube);
+    const sp=(song.spotify||'').match(/open\.spotify\.com\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);
+    const art=imageFor(song);
+    const links=[['YouTube',song.youtube],['Spotify',song.spotify],['Apple Music',song.apple]].filter(x=>safeUrl(x[1])!=='#');
+    $('release-detail-content').innerHTML=`<div class="release-top">
+      ${art?`<img class="release-art" src="${esc(art)}" alt="${esc(song.title||'')} cover" onerror="this.style.display='none'">`:`<div class="release-art" aria-label="MABO artwork"></div>`}
+      <div><p class="release-kicker">${esc(song.type||'SINGLE')} · ${esc(song.date||'')}</p>
+      <h2 class="release-title" id="release-title">${esc(song.titleJp||song.title||'Untitled')}</h2>
+      ${song.titleJp&&song.title&&song.titleJp!==song.title?`<p class="release-kicker">${esc(song.title)}</p>`:''}
+      <p class="release-kicker">${esc(song.vocaloid||'Vocaloid')}</p>
+      ${song.description?`<p class="release-description">${esc(song.description)}</p>`:''}
+      <div class="release-outlinks">${links.map(([n,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${n} ↗</a>`).join('')}</div></div></div>
+      ${(yt||sp)?`<div class="release-players">${yt?`<div class="release-player"><h3>YOUTUBE</h3><iframe class="youtube-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" title="YouTube player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:''}
+      ${sp?`<div class="release-player"><h3>SPOTIFY</h3><iframe class="spotify-frame" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`:''}</div>`:''}`;
+    $('release-modal').classList.add('open');$('release-modal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  }
+  function closeDetail(){ $('release-modal').classList.remove('open');$('release-modal').setAttribute('aria-hidden','true');document.body.style.overflow='';$('release-detail-content').replaceChildren(); }
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-song-index]');if(a){e.preventDefault();openDetail(songs[Number(a.dataset.songIndex)]);}});
+  $('release-close').addEventListener('click',closeDetail);
+  $('release-modal').addEventListener('click',e=>{if(e.target===$('release-modal'))closeDetail()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
   function render(){
     const term=($('song-search').value||'').trim().toLocaleLowerCase();
     const type=$('type-filter').value;
@@ -163,8 +210,8 @@ header nav a:hover{color:var(--accent)}
   fetch('songs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Unable to load releases');return r.json()}).then(data=>{
     songs=Array.isArray(data.songs)?data.songs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')):[];
     if(songs.length){const latest=songs[0];$('title').textContent=latest.titleJp||latest.title||'MABO';$('tag').textContent=latest.description||'A song about being unseen.';
-      const destination=safeUrl(latest.spotify||latest.youtube||latest.apple);const listen=document.querySelector('.btn');listen.href=destination;if(destination!=='#'){listen.target='_blank';listen.rel='noopener noreferrer'}else{listen.removeAttribute('href');listen.setAttribute('aria-disabled','true');listen.style.opacity='.65'}
-      const video=document.querySelector('.video');const yt=safeUrl(latest.youtube);if(yt!=='#'){video.href=yt;video.target='_blank';video.rel='noopener noreferrer'}else{video.removeAttribute('href');video.setAttribute('aria-disabled','true')}
+      const listen=document.querySelector('.btn');listen.href='#release-detail';listen.addEventListener('click',e=>{e.preventDefault();openDetail(latest)});
+      const video=document.querySelector('.video');video.href='#release-detail';video.addEventListener('click',e=>{e.preventDefault();openDetail(latest)});
     }
     render();
   }).catch(()=>{$('archive-grid').innerHTML='<p class="empty-state">Music archive is temporarily unavailable. Please try again later.</p>'; $('cards').innerHTML='<p class="empty-state">Releases could not be loaded.</p>';});
