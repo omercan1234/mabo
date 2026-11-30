@@ -14,9 +14,11 @@
 *{box-sizing:border-box;margin:0}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100svh;transition:background .4s,color .4s}
-.bg{position:fixed;inset:0;z-index:-2;background:url(images/hero-background.jpg) 30% center/cover;opacity:var(--imgop);transition:opacity .4s}
-.wash{position:fixed;inset:0;z-index:-1;background:var(--wash)}
+body{position:relative;background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100svh;transition:background .4s,color .4s}
+/* Keep the artwork above the body canvas but below all page content. */
+.bg{position:fixed;inset:0;z-index:0;background-image:url('./images/hero-background.jpg');background-position:30% center;background-size:cover;background-repeat:no-repeat;opacity:var(--imgop);pointer-events:none;transition:opacity .4s}
+.wash{position:fixed;inset:0;z-index:1;background:var(--wash);pointer-events:none}
+.page,.archive{position:relative;z-index:2}
 a{color:inherit;text-decoration:none}
 .page{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;padding:28px clamp(20px,5vw,72px) 18px;gap:28px}
 header{display:flex;align-items:center;gap:28px}
