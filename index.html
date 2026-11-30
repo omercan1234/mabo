@@ -16,206 +16,40 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{position:relative;background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100svh;transition:background .4s,color .4s}
 /* Keep the artwork above the body canvas but below all page content. */
-.bg{position:fixed;inset:0;z-index:0;background-image:url('./images/hero-background.jpg');background-position:30% center;background-size:cover;background-repeat:no-repeat;opacity:var(--imgop);pointer-events:none;transition:opacity .4s}
+.bg{position:fixed;inset:0;z-index:0;background-image:url('./hero-background.jpg');background-position:30% center;background-size:cover;background-repeat:no-repeat;opacity:var(--imgop);pointer-events:none;transition:opacity .4s}
 .wash{position:fixed;inset:0;z-index:1;background:var(--wash);pointer-events:none}
 .page,.archive{position:relative;z-index:2}
 a{color:inherit;text-decoration:none}
 .page{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;padding:28px clamp(20px,5vw,72px) 18px;gap:28px}
-header{display:flex;align-items:center;gap:28px}
-.logo{font-family:var(--serif);font-size:2.2rem;letter-spacing:.02em}
-.rule{flex:0 0 60px;height:1px;background:var(--line)}
-nav{display:flex;gap:26px;font-size:.78rem;letter-spacing:.14em}
-.tools{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.78rem;letter-spacing:.12em}
-.tools button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;opacity:.55;padding:4px}
-.tools button[aria-pressed="true"]{opacity:1;border-bottom:1px solid var(--ink)}
-.theme{width:38px;height:38px;border-radius:50%!important;border:1px solid var(--ink)!important;opacity:1!important;display:grid;place-items:center}
-.theme::before{content:"";width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:1px solid var(--ink)}
-.hero{align-self:center;max-width:620px;position:relative}
-.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--soft);margin-bottom:18px}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.22;letter-spacing:.03em}
-.tag{font-family:var(--en);font-style:italic;font-size:1.5rem;margin:18px 0 28px;color:var(--soft)}
-.btn{display:inline-block;padding:13px 30px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);font-size:.78rem;letter-spacing:.16em;transition:background .25s,color .25s}
-.btn:hover,.btn:focus-visible{background:transparent;color:var(--ink);border-color:var(--ink);outline:none}
-.video{position:absolute;right:clamp(20px,5vw,72px);top:34%;width:min(26vw,320px);aspect-ratio:16/9;border:1px solid var(--line);background:linear-gradient(180deg,#1b2a4a 0%,#7c5a86 55%,#e4a3b4 100%);overflow:hidden}
-.video::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:#0a1a24;clip-path:polygon(0 40%,12% 40%,12% 10%,22% 10%,22% 45%,40% 45%,40% 25%,55% 25%,55% 55%,75% 20%,86% 20%,86% 50%,100% 50%,100% 100%,0 100%)}
-.video::after{content:"";position:absolute;left:50%;top:42%;border-left:14px solid var(--white);border-top:9px solid transparent;border-bottom:9px solid transparent;transform:translate(-30%,-50%)}
-.vcap{position:absolute;right:clamp(20px,5vw,72px);top:calc(34% + min(26vw,320px)*.5625 + 8px);width:min(26vw,320px);text-align:right;font-family:var(--serif);font-size:.95rem}
-.vcap small{display:block;font-family:var(--en);font-style:italic;color:var(--soft);font-size:.8rem}
-.vert{position:absolute;right:20px;top:90px;writing-mode:vertical-rl;font-family:var(--serif);font-size:.95rem;letter-spacing:.3em;color:var(--soft)}
-.row{display:grid;grid-template-columns:1.5fr 1fr .5fr;gap:clamp(24px,4vw,64px);align-items:end}
-h2{font-family:var(--serif);font-weight:400;font-size:1.15rem;display:flex;align-items:center;gap:14px;margin-bottom:14px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{display:block}
-.cover{aspect-ratio:16/9;border:1px solid var(--line);position:relative;margin-bottom:8px;background-size:cover}
-.cover span{position:absolute;left:8px;bottom:2px;font-family:var(--serif);font-size:1.9rem;color:var(--white);text-shadow:0 1px 8px rgba(14,59,67,.5)}
-.c1{background-image:url(images/hero-background.jpg);background-size:230%;background-position:18% 38%}
-.c2{background:linear-gradient(180deg,#f5c9d6,#f9e3e9 60%,#d9a9b6)}
-.c3{background:linear-gradient(180deg,#0e3b43,#2a5a62 70%,#0a2a30)}
-.card b{font-weight:500;font-size:.92rem;display:block}.card small{font-size:.72rem;color:var(--soft)}
-.card:hover .cover,.card:focus-visible .cover{border-color:var(--accent);outline:none}
-.about p{line-height:1.9;font-size:.95rem}
-.more{display:inline-block;margin-top:12px;font-size:.74rem;letter-spacing:.14em;border-bottom:1px solid var(--line)}
-.sign{font-family:var(--en);font-style:italic;font-size:2.2rem;color:var(--accent);margin-top:14px}
-.links{border-left:1px solid var(--line);padding-left:22px;display:grid;gap:14px;font-size:.76rem;letter-spacing:.14em}
-.links a:hover{color:var(--accent)}
-footer{display:flex;align-items:center;gap:18px;font-size:.72rem;letter-spacing:.14em;color:var(--soft)}
-footer i{flex:1;height:1px;background:var(--line)}
-@media (max-width:900px){nav{display:none}.video,.vcap{position:static;width:100%;max-width:340px;margin-top:20px}.vcap{text-align:left}.vert{display:none}.row{grid-template-columns:1fr}.links{border-left:0;padding-left:0;grid-template-columns:repeat(2,1fr)}.cards{gap:10px}.hero{max-width:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.archive{padding:48px clamp(20px,5vw,72px) 60px}.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}.agrid .card{background:var(--card);padding:10px;border:1px solid var(--line)}.agrid small{display:block;margin-top:2px}.agrid p{font-size:.78rem;color:var(--soft);margin-top:6px;line-height:1.6}.cover[style]{background-position:center}
-
-/* Production polish — same MABO palette, typography and composition */
-:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-html{scroll-behavior:smooth}
-header nav a,.links a,.more{transition:color .2s,border-color .2s}
-header nav a:hover{color:var(--accent)}
-.hero{z-index:1}
-.video{cursor:pointer;transition:transform .25s,border-color .25s}
-.video:hover{transform:translateY(-3px);border-color:var(--accent)}
-.card{min-width:0;transition:transform .25s}.card[aria-disabled="true"]{cursor:default;pointer-events:none}
-.card:hover{transform:translateY(-3px)}
-.cover{background-position:center;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
-.archive{scroll-margin-top:24px}
-.archive-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
-.archive-head h2{flex:1;margin:0}
-.archive-tools{display:flex;gap:10px;align-items:center}
-.archive-tools input{width:min(260px,45vw);padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.82rem}
-.archive-tools input::placeholder{color:var(--soft)}
-.archive-tools select{padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.82rem}
-.empty-state{padding:28px;border:1px solid var(--line);color:var(--soft);font-size:.9rem;line-height:1.8}
-.admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;font-size:.68rem;font-weight:500;letter-spacing:.13em;color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent);padding:9px 14px;white-space:nowrap;line-height:1;transition:background .2s,color .2s,border-color .2s;flex:0 0 auto}
- .admin-link:hover,.admin-link:focus-visible{color:var(--ink);background:transparent;border-color:var(--ink)}
- .admin-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
- @media(max-width:900px){header{flex-wrap:wrap;gap:12px}.tools{gap:10px}.admin-link{min-height:34px;padding:8px 11px}}
- @media(max-width:520px){header{flex-wrap:nowrap;gap:8px}.tools{gap:7px}.admin-link{font-size:.62rem;padding:7px 9px;min-height:32px}.theme{width:32px;height:32px}}
-.admin-link:hover{color:var(--accent);border-color:var(--accent)}
-.site-status{font-size:.68rem;color:var(--soft);letter-spacing:.08em}
-@media(max-width:900px){.archive-head{align-items:flex-start;flex-direction:column}.archive-tools{width:100%}.archive-tools input{flex:1;width:100%}.admin-link{margin-left:auto}}
-@media(max-width:520px){.page{gap:22px;padding-top:20px}.logo{font-size:1.9rem}.rule{flex-basis:28px}.tools{gap:9px}.row{gap:32px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:nth-child(3){display:none}.archive{padding-top:36px}.agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.agrid .card{padding:8px}.cover span{font-size:1.45rem}.archive-tools{flex-wrap:wrap}.archive-tools select{flex:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.video{transition:none}}
-
-/* Release detail overlay */
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.card{cursor:pointer}
-.release-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,18,21,.78);backdrop-filter:blur(8px)}
-.release-modal.open{display:flex}.release-dialog{position:relative;width:min(900px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:clamp(22px,4vw,42px);box-shadow:0 25px 90px #0005}
-.release-close{position:sticky;float:right;top:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;width:40px;height:40px;cursor:pointer;z-index:2}
-.release-top{display:grid;grid-template-columns:minmax(180px,.85fr) 1.15fr;gap:30px;align-items:start;clear:both}
-.release-art{width:100%;aspect-ratio:1;background:linear-gradient(145deg,#163e45,#e2aebb);object-fit:cover;border:1px solid var(--line)}
-.release-kicker{font-size:.72rem;letter-spacing:.18em;color:var(--soft);margin:6px 0 14px}
-.release-title{font:clamp(2rem,5vw,3.5rem)/1.15 var(--serif);overflow-wrap:anywhere}
-.release-description{margin-top:16px;line-height:1.9;color:var(--soft);white-space:pre-wrap}
-.release-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
-.release-player h3{font:1rem var(--serif);margin-bottom:10px}
-.release-player iframe{width:100%;border:0;border-radius:8px;background:transparent}
-.release-player .youtube-frame{aspect-ratio:16/9}.release-player .spotify-frame{height:152px}
-.release-outlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.release-outlinks a{border:1px solid var(--line);padding:10px 16px;font-size:.75rem;letter-spacing:.1em}
-.release-outlinks a:hover{background:var(--accent);color:var(--accent-ink)}
-@media(max-width:650px){.release-top{grid-template-columns:1fr}.release-art{max-width:320px}.release-modal{padding:10px}.release-dialog{max-height:94vh}}
+header{display:flex;align-items:center;gap:28px}.logo{font-family:var(--serif);font-size:2.2rem;letter-spacing:.02em}.rule{flex:0 0 60px;height:1px;background:var(--line)}
+nav{display:flex;gap:26px;font-size:.78rem;letter-spacing:.14em}.tools{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.78rem;letter-spacing:.12em}
+.tools button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;opacity:.55;padding:4px}.tools button[aria-pressed="true"]{opacity:1;border-bottom:1px solid var(--ink)}
+.theme{width:38px;height:38px;border-radius:50%!important;border:1px solid var(--ink)!important;opacity:1!important;display:grid;place-items:center}.theme::before{content:"";width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:1px solid var(--ink)}
+.hero{align-self:center;max-width:620px;position:relative}.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--soft);margin-bottom:18px}h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.22;letter-spacing:.03em}.tag{font-family:var(--en);font-style:italic;font-size:1.5rem;margin:18px 0 28px;color:var(--soft)}
+.btn{display:inline-block;padding:13px 30px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);font-size:.78rem;letter-spacing:.16em;transition:background .25s,color .25s}.btn:hover,.btn:focus-visible{background:transparent;color:var(--ink);border-color:var(--ink);outline:none}
+.video{position:absolute;right:clamp(20px,5vw,72px);top:34%;width:min(26vw,320px);aspect-ratio:16/9;border:1px solid var(--line);background:linear-gradient(180deg,#1b2a4a 0%,#7c5a86 55%,#e4a3b4 100%);overflow:hidden}.video::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:#0a1a24;clip-path:polygon(0 40%,12% 40%,12% 10%,22% 10%,22% 45%,40% 45%,40% 25%,55% 25%,55% 55%,75% 20%,86% 20%,86% 50%,100% 50%,100% 100%,0 100%)}.video::after{content:"";position:absolute;left:50%;top:42%;border-left:14px solid var(--white);border-top:9px solid transparent;border-bottom:9px solid transparent;transform:translate(-30%,-50%)}.vcap{position:absolute;right:clamp(20px,5vw,72px);top:calc(34% + min(26vw,320px)*.5625 + 8px);width:min(26vw,320px);text-align:right;font-family:var(--serif);font-size:.95rem}.vcap small{display:block;font-family:var(--en);font-style:italic;color:var(--soft);font-size:.8rem}.vert{position:absolute;right:20px;top:90px;writing-mode:vertical-rl;font-family:var(--serif);font-size:.95rem;letter-spacing:.3em;color:var(--soft)}
+.row{display:grid;grid-template-columns:1.5fr 1fr .5fr;gap:clamp(24px,4vw,64px);align-items:end}h2{font-family:var(--serif);font-weight:400;font-size:1.15rem;display:flex;align-items:center;gap:14px;margin-bottom:14px}h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{display:block}.cover{aspect-ratio:16/9;border:1px solid var(--line);position:relative;margin-bottom:8px;background-size:cover}.cover span{position:absolute;left:8px;bottom:2px;font-family:var(--serif);font-size:1.9rem;color:var(--white);text-shadow:0 1px 8px rgba(14,59,67,.5)}.c1{background-image:url('./hero-background.jpg');background-size:230%;background-position:18% 38%}.c2{background:linear-gradient(180deg,#f5c9d6,#f9e3e9 60%,#d9a9b6)}.c3{background:linear-gradient(180deg,#0e3b43,#2a5a62 70%,#0a2a30)}.card b{font-weight:500;font-size:.92rem;display:block}.card small{font-size:.72rem;color:var(--soft)}
+.card:hover .cover,.card:focus-visible .cover{border-color:var(--accent);outline:none}.about p{line-height:1.9;font-size:.95rem}.more{display:inline-block;margin-top:12px;font-size:.74rem;letter-spacing:.14em;border-bottom:1px solid var(--line)}.sign{font-family:var(--en);font-style:italic;font-size:2.2rem;color:var(--accent);margin-top:14px}.links{border-left:1px solid var(--line);padding-left:22px;display:grid;gap:14px;font-size:.76rem;letter-spacing:.14em}.links a:hover{color:var(--accent)}footer{display:flex;align-items:center;gap:18px;font-size:.72rem;letter-spacing:.14em;color:var(--soft)}footer i{flex:1;height:1px;background:var(--line)}
+@media (max-width:900px){nav{display:none}.video,.vcap{position:static;width:100%;max-width:340px;margin-top:20px}.vcap{text-align:left}.vert{display:none}.row{grid-template-columns:1fr}.links{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.cards{grid-template-columns:1fr 1fr}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}.archive{padding:48px clamp(20px,5vw,72px) 60px}.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}.agrid .card{background:var(--card);padding:10px;border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}html{scroll-behavior:smooth}header nav a,.links a,.more{transition:color .2s,border-color .2s}header nav a:hover{color:var(--accent)}.hero{z-index:1}.video{cursor:pointer;transition:transform .25s,border-color .25s}.video:hover{transform:translateY(-3px);border-color:var(--accent)}.card{min-width:0;transition:transform .25s}.card[aria-disabled="true"]{cursor:default;pointer-events:none}.card:hover{transform:translateY(-3px)}.cover{background-position:center;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.archive{scroll-margin-top:24px}.archive-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}.archive-head h2{flex:1;margin:0}.archive-tools{display:flex;gap:10px;align-items:center}.archive-tools input{width:min(260px,45vw);padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.82rem}.archive-tools select{padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.82rem}.empty-state{padding:28px;border:1px solid var(--line);color:var(--soft);font-size:.9rem;line-height:1.8}.admin-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;font-size:.68rem;font-weight:500;letter-spacing:.13em;color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent);padding:9px 13px}.admin-link:hover{color:var(--ink);background:transparent;border-color:var(--ink)}@media(max-width:900px){header{flex-wrap:wrap;gap:12px}.tools{gap:10px}.admin-link{min-height:34px;padding:8px 11px}.archive-head{align-items:flex-start;flex-direction:column}.archive-tools{width:100%}.archive-tools input{flex:1;width:100%}}@media(max-width:520px){header{flex-wrap:nowrap;gap:8px}.tools{gap:7px}.admin-link{font-size:.62rem;padding:7px 9px;min-height:32px}.theme{width:32px;height:32px}.page{gap:22px;padding-top:20px}.logo{font-size:1.9rem}.rule{flex-basis:28px}.tools{gap:9px}.row{gap:32px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:nth-child(3){display:none}}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.card{cursor:pointer}.release-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,18,21,.78);backdrop-filter:blur(8px)}.release-modal.open{display:flex}.release-dialog{position:relative;width:min(900px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:24px}.release-close{position:sticky;float:right;top:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;width:40px;height:40px;cursor:pointer;z-index:2}.release-top{display:grid;grid-template-columns:minmax(180px,.85fr) 1.15fr;gap:30px;align-items:start;clear:both}.release-art{width:100%;aspect-ratio:1;background:linear-gradient(145deg,#163e45,#e2aebb);object-fit:cover;border:1px solid var(--line)}.release-kicker{font-size:.72rem;letter-spacing:.18em;color:var(--soft);margin:6px 0 14px}.release-title{font:clamp(2rem,5vw,3.5rem)/1.15 var(--serif);overflow-wrap:anywhere}.release-description{margin-top:16px;line-height:1.9;color:var(--soft);white-space:pre-wrap}.release-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}.release-player h3{font:1rem var(--serif);margin-bottom:10px}.release-player iframe{width:100%;border:0;border-radius:8px;background:transparent}.release-player .youtube-frame{aspect-ratio:16/9}.release-player .spotify-frame{height:152px}.release-outlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.release-outlinks a{border:1px solid var(--line);padding:10px 16px;font-size:.75rem;letter-spacing:.1em}.release-outlinks a:hover{background:var(--accent);color:var(--accent-ink)}@media(max-width:650px){.release-top{grid-template-columns:1fr}.release-art{max-width:320px}.release-modal{padding:10px}.release-dialog{max-height:94vh}}
 </style></head><body>
 <div class="bg" role="img" aria-label="Neko-mimi Miku illustration"></div><div class="wash"></div>
-<div class="page">
-<header><a class="logo" href="#">MABO</a><span class="rule"></span>
-<nav><a href="#archive">MUSIC</a><a href="#discography">DISCOGRAPHY</a><a href="#about">ABOUT</a><a href="#links">LINKS</a></nav>
-<div class="tools"><span><button data-l="jp" aria-pressed="true">JP</button> / <button data-l="en" aria-pressed="false">EN</button></span><button class="theme" id="theme" aria-label="Tema değiştir" title="Toggle theme"></button><a class="admin-link" href="admin.html">ADMIN ↗</a></div></header>
-<section class="hero" id="music">
-<p class="eyebrow">01 — LATEST RELEASE</p>
-<h1 id="title">誰も私を<br>見つけられない</h1>
-<p class="tag" id="tag">A song about being unseen.</p>
-<a class="btn" href="#">LISTEN NOW ↗</a>
-</section>
-<div class="vert">また、ひとり——</div>
-<a class="video" href="#" aria-label="Play latest video"></a>
-<div class="vcap">MABO<small>Vocaloid Music Project</small></div>
-<div class="row">
-<section id="discography"><h2>DISCOGRAPHY</h2><div class="cards" id="cards"></div></section>
-<section class="about" id="about"><h2>ABOUT</h2><p id="about-t">ボーカロイドで音楽を作っています。<br>どこかで、また会いましょう。</p><a class="more" href="#">MORE ABOUT ↗</a><div class="sign">Mabo.</div></section>
-<nav class="links" id="links" aria-label="Links"><a href="#">YOUTUBE</a><a href="#">SPOTIFY</a><a href="#">APPLE MUSIC</a><a href="#">X / TWITTER</a><a href="#">CONTACT</a></nav>
-</div>
-<footer>MABO — INDEPENDENT VOCALOID PROJECT<i></i>SCROLL ↓</footer>
-</div>
-<section class="archive" id="archive"><div class="archive-head"><h2>MUSIC ARCHIVE</h2><div class="archive-tools"><input id="song-search" type="search" placeholder="Search releases…" aria-label="Search releases"><select id="type-filter" aria-label="Filter by release type"><option value="">All releases</option><option>Single</option><option>Album</option><option>EP</option></select><span class="site-status" id="release-count" aria-live="polite"></span></div></div><div class="agrid" id="archive-grid"><p class="empty-state">Loading releases…</p></div></section>
-<div class="release-modal" id="release-modal" aria-hidden="true"><section class="release-dialog" role="dialog" aria-modal="true" aria-labelledby="release-title"><button class="release-close" id="release-close" aria-label="Close">×</button><div id="release-detail-content"></div></section></div>
+<div class="page"><header><a class="logo" href="#">MABO</a><span class="rule"></span><nav><a href="#archive">MUSIC</a><a href="#discography">DISCOGRAPHY</a><a href="#about">ABOUT</a><a href="#links">LINKS</a></nav><div class="tools"><span><button data-l="jp" aria-pressed="true">JP</button> / <button data-l="en" aria-pressed="false">EN</button></span><button class="theme" id="theme" aria-label="Tema değiştir"></button></div></header>
+<section class="hero" id="music"><p class="eyebrow">01 — LATEST RELEASE</p><h1 id="title">誰も私を<br>見つけられない</h1><p class="tag" id="tag">A song about being unseen.</p><a class="btn" href="#">LISTEN NOW ↗</a></section>
+<div class="vert">また、ひとり——</div><a class="video" href="#" aria-label="Play latest video"></a><div class="vcap">MABO<small>Vocaloid Music Project</small></div>
+<div class="row"><section id="discography"><h2>DISCOGRAPHY</h2><div class="cards" id="cards"></div></section><section class="about" id="about"><h2>ABOUT</h2><p id="about-t">ボーカロイドで音楽を作っています。<br>どこかで、また会いましょう。</p><a class="more" href="#">MORE ABOUT MABO</a></section><nav class="links" id="links" aria-label="Links"><a href="#">YOUTUBE</a><a href="#">SPOTIFY</a><a href="#">APPLE MUSIC</a><a href="#">X / TWITTER</a><a href="#">CONTACT</a></nav></div>
+<footer>MABO — INDEPENDENT VOCALOID PROJECT<i></i>SCROLL ↓</footer></div>
+<section class="archive" id="archive"><div class="archive-head"><h2>MUSIC ARCHIVE</h2><div class="archive-tools"><input id="song-search" type="search" placeholder="Search releases…" aria-label="Search releases"><select id="type-filter" aria-label="Filter releases"><option value="">All releases</option><option value="Single">Single</option><option value="EP">EP</option><option value="Album">Album</option></select><span class="site-status" id="release-count">0 / 0</span></div></div><div class="agrid" id="archive-grid"></div></section>
+<div class="release-modal" id="release-modal" aria-hidden="true"><section class="release-dialog" role="dialog" aria-modal="true" aria-labelledby="release-title"><button class="release-close" id="release-close" aria-label="Close release details">×</button><div id="release-detail-content"></div></section></div>
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const translations = {
-    jp: { nav:['音楽','作品一覧','紹介','リンク'], eyebrow:'01 — 最新リリース', listen:'聴く ↗', archive:'作品アーカイブ', search:'作品を検索…', all:'すべて', about:'ボーカロイドで音楽を作っています。<br>どこかで、また会いましょう。' },
-    en: { nav:['MUSIC','DISCOGRAPHY','ABOUT','LINKS'], eyebrow:'01 — LATEST RELEASE', listen:'LISTEN NOW ↗', archive:'MUSIC ARCHIVE', search:'Search releases…', all:'All releases', about:'I make music with Vocaloid.<br>Somewhere, let’s meet again.' }
-  };
-  const copy = { jp:{title:'誰も私を<br>見つけられない',tag:'A song about being unseen.',about:translations.jp.about}, en:{title:'No one<br>can find me',tag:'A song about being unseen.',about:translations.en.about} };
-  let lang='jp', songs=[];
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeUrl = value => { try { const u=new URL(value); return u.protocol==='https:' ? u.href : '#'; } catch { return '#'; } };
-  const youtubeId = value => {
-    try { const u=new URL(value); if(u.hostname.includes('youtu.be')) return u.pathname.slice(1);
-      if(u.hostname.includes('youtube.com')) return u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1] || '';
-    } catch{} return '';
-  };
-  const imageFor = song => song.cover || (youtubeId(song.youtube) ? `https://img.youtube.com/vi/${youtubeId(song.youtube)}/hqdefault.jpg` : '');
-  function card(song,index,full=false){
-    const date=esc(String(song.date||'').replaceAll('-','.'));
-    const label=esc(song.titleJp||song.title||'Untitled');
-    const extra=full ? `<small>${date} · ${esc(song.vocaloid||'Vocaloid')} · ${esc(song.type||'Single')}</small>${song.description?`<p>${esc(song.description)}</p>`:''}` : `<small>${date}</small>`;
-    const image=imageFor(song);
-    return `<a class="card" href="#release-detail" data-song-index="${songs.indexOf(song)}" aria-label="${label} — details"><div class="cover c${index%3+1}">${image?`<img loading="lazy" src="${esc(image)}" alt="${label} cover" onerror="this.style.display='none'">`:''}<span>${String(index+1).padStart(2,'0')}</span></div><b>${label}</b>${extra}</a>`;
-  }
-  function openDetail(song){
-    if(!song)return;
-    const yt=youtubeId(song.youtube);
-    const sp=(song.spotify||'').match(/open\.spotify\.com\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);
-    const art=imageFor(song);
-    const links=[['YouTube',song.youtube],['Spotify',song.spotify],['Apple Music',song.apple]].filter(x=>safeUrl(x[1])!=='#');
-    $('release-detail-content').innerHTML=`<div class="release-top">
-      ${art?`<img class="release-art" src="${esc(art)}" alt="${esc(song.title||'')} cover" onerror="this.style.display='none'">`:`<div class="release-art" aria-label="MABO artwork"></div>`}
-      <div><p class="release-kicker">${esc(song.type||'SINGLE')} · ${esc(song.date||'')}</p>
-      <h2 class="release-title" id="release-title">${esc(song.titleJp||song.title||'Untitled')}</h2>
-      ${song.titleJp&&song.title&&song.titleJp!==song.title?`<p class="release-kicker">${esc(song.title)}</p>`:''}
-      <p class="release-kicker">${esc(song.vocaloid||'Vocaloid')}</p>
-      ${song.description?`<p class="release-description">${esc(song.description)}</p>`:''}
-      <div class="release-outlinks">${links.map(([n,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${n} ↗</a>`).join('')}</div></div></div>
-      ${(yt||sp)?`<div class="release-players">${yt?`<div class="release-player"><h3>YOUTUBE</h3><iframe class="youtube-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" title="YouTube player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`:''}
-      ${sp?`<div class="release-player"><h3>SPOTIFY</h3><iframe class="spotify-frame" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`:''}</div>`:''}`;
-    $('release-modal').classList.add('open');$('release-modal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-  }
-  function closeDetail(){ $('release-modal').classList.remove('open');$('release-modal').setAttribute('aria-hidden','true');document.body.style.overflow='';$('release-detail-content').replaceChildren(); }
-  document.addEventListener('click',e=>{const a=e.target.closest('[data-song-index]');if(a){e.preventDefault();openDetail(songs[Number(a.dataset.songIndex)]);}});
-  $('release-close').addEventListener('click',closeDetail);
-  $('release-modal').addEventListener('click',e=>{if(e.target===$('release-modal'))closeDetail()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
-  function render(){
-    const term=($('song-search').value||'').trim().toLocaleLowerCase();
-    const type=$('type-filter').value;
-    const filtered=songs.filter(s=>(!type||s.type===type)&&(!term||[s.title,s.titleJp,s.description,s.vocaloid].join(' ').toLocaleLowerCase().includes(term)));
-    $('archive-grid').innerHTML=filtered.length?filtered.map((s,i)=>card(s,i,true)).join(''):'<p class="empty-state">No releases match your search. Try another title or filter.</p>';
-    $('release-count').textContent=`${filtered.length} / ${songs.length}`;
-    $('cards').innerHTML=songs.slice(0,3).map((s,i)=>card(s,i)).join('')||'<p class="empty-state">New music will appear here soon.</p>';
-  }
-  function setLanguage(next){
-    lang=next; const t=copy[lang];
-    $('title').innerHTML=t.title; $('about-t').innerHTML=t.about;
-    document.documentElement.lang=lang==='jp'?'ja':'en';
-    document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
-    const nav=document.querySelectorAll('header nav a'); translations[lang].nav.forEach((v,i)=>{if(nav[i])nav[i].textContent=v});
-    $('song-search').placeholder=translations[lang].search;
-    $('archive').querySelector('h2').textContent=translations[lang].archive;
-    $('type-filter').options[0].textContent=translations[lang].all;
-    render();
-  }
-  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.l)));
-  $('theme').addEventListener('click',()=>{const root=document.documentElement;const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';localStorage.setItem('mabo-theme',root.dataset.theme)});
-  const savedTheme=localStorage.getItem('mabo-theme'); if(savedTheme)document.documentElement.dataset.theme=savedTheme;
-  $('song-search').addEventListener('input',render); $('type-filter').addEventListener('change',render);
-  fetch('songs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Unable to load releases');return r.json()}).then(data=>{
-    songs=Array.isArray(data.songs)?data.songs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')):[];
-    if(songs.length){const latest=songs[0];$('title').textContent=latest.titleJp||latest.title||'MABO';$('tag').textContent=latest.description||'A song about being unseen.';
-      const listen=document.querySelector('.btn');listen.href='#release-detail';listen.addEventListener('click',e=>{e.preventDefault();openDetail(latest)});
-      const video=document.querySelector('.video');video.href='#release-detail';video.addEventListener('click',e=>{e.preventDefault();openDetail(latest)});
-    }
-    render();
-  }).catch(()=>{$('archive-grid').innerHTML='<p class="empty-state">Music archive is temporarily unavailable. Please try again later.</p>'; $('cards').innerHTML='<p class="empty-state">Releases could not be loaded.</p>';});
-})();
+(() => { const $ = id => document.getElementById(id); const translations={jp:{nav:['音楽','作品一覧','紹介','リンク'],archive:'作品アーカイブ',search:'作品を検索…',all:'すべて',about:'ボーカロイドで音楽を作っていま��。<br>どこかで、また会いましょう。'},en:{nav:['MUSIC','DISCOGRAPHY','ABOUT','LINKS'],archive:'MUSIC ARCHIVE',search:'Search releases…',all:'All releases',about:'I make music with Vocaloid.<br>Somewhere, let’s meet again.'}}; const copy={jp:{title:'誰も私を<br>見つけられない',about:translations.jp.about},en:{title:'No one<br>can find me',about:translations.en.about}}; let lang='jp',songs=[];
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); const safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:'#'}catch{return '#'}}; const youtubeId=value=>{try{const u=new URL(value);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||(u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||''}catch{}return''}; const imageFor=song=>song.cover||(youtubeId(song.youtube)?`https://img.youtube.com/vi/${youtubeId(song.youtube)}/hqdefault.jpg`:'');
+function card(song,index,full=false){const date=esc(String(song.date||'').replaceAll('-','.'));const label=esc(song.titleJp||song.title||'Untitled');const extra=full?`<small>${date} · ${esc(song.vocaloid||'Vocaloid')} · ${esc(song.type||'Single')}</small>${song.description?`<p>${esc(song.description)}</p>`:''}`:`<small>${date}</small>`;const image=imageFor(song);return`<a class="card" href="#release-detail" data-song-index="${songs.indexOf(song)}" aria-label="${label} — details"><div class="cover c${index%3+1}">${image?`<img loading="lazy" src="${esc(image)}" alt="${label} cover" onerror="this.style.display='none'">`:`<span>${String(index+1).padStart(2,'0')}</span>`}</div><b>${label}</b>${extra}</a>`}
+function openDetail(song){if(!song)return;const yt=youtubeId(song.youtube),sp=(song.spotify||'').match(/open\.spotify\.com\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/),art=imageFor(song),links=[['YouTube',song.youtube],['Spotify',song.spotify],['Apple Music',song.apple]].filter(x=>safeUrl(x[1])!=='#');$('release-detail-content').innerHTML=`<div class="release-top">${art?`<img class="release-art" src="${esc(art)}" alt="${esc(song.title||'')} cover" onerror="this.style.display='none'">`:`<div class="release-art"></div>`}<div><p class="release-kicker">${esc(song.type||'SINGLE')} · ${esc(song.date||'')}</p><h2 class="release-title" id="release-title">${esc(song.titleJp||song.title||'Untitled')}</h2>${song.titleJp&&song.title&&song.titleJp!==song.title?`<p class="release-kicker">${esc(song.title)}</p>`:''}<p class="release-kicker">${esc(song.vocaloid||'Vocaloid')}</p>${song.description?`<p class="release-description">${esc(song.description)}</p>`:''}<div class="release-outlinks">${links.map(([n,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${n} ↗</a>`).join('')}</div></div></div>${(yt||sp)?`<div class="release-players">${yt?`<div class="release-player"><h3>YOUTUBE</h3><iframe class="youtube-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" title="YouTube player" allowfullscreen loading="lazy"></iframe></div>`:''}${sp?`<div class="release-player"><h3>SPOTIFY</h3><iframe class="spotify-frame" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator" title="Spotify player" loading="lazy"></iframe></div>`:''}</div>`:''}`;$('release-modal').classList.add('open');$('release-modal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeDetail(){ $('release-modal').classList.remove('open');$('release-modal').setAttribute('aria-hidden','true');document.body.style.overflow='';$('release-detail-content').replaceChildren() } document.addEventListener('click',e=>{const a=e.target.closest('[data-song-index]');if(a){e.preventEvent;openDetail(songs[Number(a.dataset.songIndex)])}}); $('release-close').addEventListener('click',closeDetail); $('release-modal').addEventListener('click',e=>{if(e.target===$('release-modal'))closeDetail()}); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+function render(){const term=($('song-search').value||'').trim().toLocaleLowerCase(),type=$('type-filter').value;const filtered=songs.filter(s=>(!type||s.type===type)&&(!term||[s.title,s.titleJp,s.description,s.vocaloid].join(' ').toLocaleLowerCase().includes(term)));$('archive-grid').innerHTML=filtered.length?filtered.map((s,i)=>card(s,i,true)).join(''):'<p class="empty-state">No releases match your search. Try another title or filter.</p>';$('release-count').textContent=`${filtered.length} / ${songs.length}`;$('cards').innerHTML=songs.slice(0,3).map((s,i)=>card(s,i)).join('')||'<p class="empty-state">New music will appear here soon.</p>'}
+function setLanguage(next){lang=next;const t=copy[lang];$('title').innerHTML=t.title;$('about-t').innerHTML=t.about;document.documentElement.lang=lang==='jp'?'ja':'en';document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));const nav=document.querySelectorAll('header nav a');translations[lang].nav.forEach((v,i)=>{if(nav[i])nav[i].textContent=v});$('song-search').placeholder=translations[lang].search;$('archive').querySelector('h2').textContent=translations[lang].archive;$('type-filter').options[0].textContent=translations[lang].all;render()} document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.l)));$('theme').addEventListener('click',()=>{const root=document.documentElement,dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';localStorage.setItem('mabo-theme',root.dataset.theme)});const savedTheme=localStorage.getItem('mabo-theme');if(savedTheme)document.documentElement.dataset.theme=savedTheme;$('song-search').addEventListener('input',render);$('type-filter').addEventListener('change',render);
+fetch('songs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Unable');return r.json()}).then(data=>{songs=Array.isArray(data.songs)?data.songs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')):[];if(songs.length){const latest=songs[0];$('title').textContent=latest.titleJp||latest.title||'MABO';$('tag').textContent=latest.description||'A song about being unseen.';const listen=document.querySelector('.btn');listen.href='#release-detail';listen.addEventListener('click',e=>{e.preventDefault();openDetail(latest)});const video=document.querySelector('.video');video.href='#release-detail';video.addEventListener('click',e=>{e.preventDefault();openDetail(latest)})}render()}).catch(()=>{$('archive-grid').innerHTML='<p class="empty-state">Music archive is temporarily unavailable.</p>';$('cards').innerHTML='<p class="empty-state">Releases could not be loaded.</p>'});})();
 </script></body></html>
