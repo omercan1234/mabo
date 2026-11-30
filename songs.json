@@ -1,0 +1,43 @@
+{
+  "songs": [
+    {
+      "id": "2026-11-27-dare-mo",
+      "title": "Nobody Can Find Me",
+      "titleJp": "誰も私を見つけられない",
+      "date": "2026-11-27",
+      "vocaloid": "Hatsune Miku",
+      "type": "Single",
+      "description": "A song about being unseen.",
+      "cover": "",
+      "spotify": "",
+      "youtube": "",
+      "apple": ""
+    },
+    {
+      "id": "2026-10-18-aishite",
+      "title": "Love Me",
+      "titleJp": "愛してほしい",
+      "date": "2026-10-18",
+      "vocaloid": "Hatsune Miku",
+      "type": "Single",
+      "description": "",
+      "cover": "",
+      "spotify": "",
+      "youtube": "",
+      "apple": ""
+    },
+    {
+      "id": "2026-08-12-owaranai",
+      "title": "Endless Night",
+      "titleJp": "終わらない夜",
+      "date": "2026-08-12",
+      "vocaloid": "Hatsune Miku",
+      "type": "Single",
+      "description": "",
+      "cover": "",
+      "spotify": "",
+      "youtube": "",
+      "apple": ""
+    }
+  ]
+}
